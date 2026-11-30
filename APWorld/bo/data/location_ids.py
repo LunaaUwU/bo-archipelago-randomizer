@@ -184,9 +184,5 @@ LOCATIONS_BY_REGION: dict[str, dict[str, tuple[int, LocType]]] = {
         "Ice Caverns - Awakening Ink: After Tengu Duo": (813, LocType.AWAKENING_INK),
         "Ice Caverns - Lotus Seed: After Tengu Solo": (814, LocType.LOTUS_SEED),
         "Ice Caverns - Skill: Ice Picks": (815, LocType.SKILL)
-    },
-    # IC IDS -> 900-999
-    "imperial_castle": {
-        "Imperial Castle - Boss: Sakura Shogun": (900, LocType.BOSS)
     }
 }

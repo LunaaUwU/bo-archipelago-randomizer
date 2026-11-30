@@ -4,34 +4,29 @@ from typing import TYPE_CHECKING
 
 from BaseClasses import Item, ItemClassification
 
+from data.item_ids import ITEMS
+
 if TYPE_CHECKING:
     from .world import BoWorld
-
-ITEM_NAME_TO_ID = {
-    "equinox_staff": 1,
-    "fox_fire_30": 2
-}
-
-DEFAULT_ITEM_CLASSIFICATIONS = {
-    "equinox_staff": ItemClassification.progression,
-    "fox_fire_30": ItemClassification.filler
-}
 
 class BoItem(Item):
     game = "Bo"
 
 def get_random_filler_item_name(world: BoWorld) -> str:
-    return "fox_fire_30"
+    random_id = world.random.randint(2, 4)
+    # returns the name of the ITEMS dictionary with a given ID
+    name = next(
+        (name for name, data in ITEMS.items() if data[0] == random_id),
+        "Fox Fire - 30",
+    )
+    return name
 
 def create_item_with_correct_classification(world: BoWorld, name: str) -> BoItem:
-    classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
-
-    return BoItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
+    return BoItem(name, ITEMS[name][1], ITEMS[name][0], world.player)
 
 def create_all_items(world: BoWorld) -> None:
-    itempool = [
-        world.create_item("equinox_staff")
-    ]
+    # runs world.create_item for each item, and it runs the number of times its count number is
+    itempool = [world.create_item(name) for name, (_, _, count) in ITEMS.items() for _ in range(count)]
 
     number_of_items = len(itempool)
 

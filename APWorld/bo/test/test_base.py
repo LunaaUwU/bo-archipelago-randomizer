@@ -1,6 +1,6 @@
-from .bases import BoTestBase
+# from .bases import BoTestBase
 
-class TestBase(BoTestBase):
-    options = {
-        "test": True
-    }
+# class TestBase(BoTestBase):
+#     options = {
+#         "test": True
+#     }

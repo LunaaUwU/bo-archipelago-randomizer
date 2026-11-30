@@ -18,10 +18,8 @@ def set_all_entrance_rules(world: BoWorld) -> None:
     pass
 
 def set_all_location_rules(world: BoWorld) -> None:
-    world.set_rule(
-        world.get_location("staff_upgrade"), HAS_STAFF
-    )
+    pass
 
 
 def set_completion_condition(world: BoWorld) -> None:
-    world.set_completion_rule(Has("victory"))
+    pass
