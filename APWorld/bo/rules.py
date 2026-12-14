@@ -16,6 +16,7 @@ def set_all_rules(world: BoWorld) -> None:
 
 def set_all_entrance_rules(world: BoWorld) -> None:
     pass
+    
 
 def set_all_location_rules(world: BoWorld) -> None:
     pass

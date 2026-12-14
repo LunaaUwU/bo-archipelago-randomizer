@@ -2,6 +2,9 @@
 using BepInEx.Logging;
 using FMOD.Studio;
 using HarmonyLib;
+using System;
+using System.Linq;
+using System.Reflection;
 using UnityEngine;
 
 namespace BoRandomizer;
@@ -12,17 +15,28 @@ public class Plugin : BaseUnityPlugin
     private const string PluginGuid = "zorrita.bo.randomizer";
     private const string PluginName = "Archipelago Randomizer";
     private const string PluginVersion = "0.0.1";
-    internal static new ManualLogSource Log;
+    internal static ManualLogSource Log;
     public static Plugin Instance = null!;
 
     private void Awake()
     {
         Instance = this;
         Log = Logger;
+
+        try
+        {
+            Harmony h = new Harmony(PluginGuid);
+            PatchAssemblySafely(h);
+            Log.LogInfo($"{PluginName} {PluginVersion} loaded.");
+            DumpPatchState(h);
+        }
+        catch (Exception e)
+        {
+            Log.LogError($"[DataExporter] Failed to patch: {e}");
+        }
+
+        Instance = this;
         DontDestroyOnLoad(gameObject);
-        Harmony.CreateAndPatchAll(typeof(Plugin));
-        
-        Log.LogInfo($"Plugin {PluginGuid} is loaded!");
 
         ArchipelagoClient.Connect("localhost", "38281", "Luna");
     }
@@ -40,7 +54,7 @@ public class Plugin : BaseUnityPlugin
 
         if (ArchipelagoClient._itemQueue.TryDequeue(out string itemName))
         {
-            Plugin.Log.LogInfo($"Processing queued item: {itemName}");
+            Log.LogInfo($"Processing queued item: {itemName}");
             ItemProcessor.ProcessItem(itemName);
         }
     }
@@ -100,6 +114,73 @@ public class Plugin : BaseUnityPlugin
         if (!ArchipelagoClient.IsConnected())
             return;
         ArchipelagoClient.SendVictory();
+    }
+
+    private static void PatchAssemblySafely(Harmony harmony)
+    {
+        Type[] patchTypes = AccessTools.GetTypesFromAssembly(
+                Assembly.GetExecutingAssembly()
+            )
+            .Where(type => type.GetCustomAttributes(
+                typeof(HarmonyPatch),
+                true
+            ).Length > 0)
+            .OrderBy(type => type.FullName, StringComparer.Ordinal)
+            .ToArray();
+
+        int patchedTypeCount = 0;
+        int failedTypeCount = 0;
+        foreach (Type patchType in patchTypes)
+        {
+            try
+            {
+                harmony.CreateClassProcessor(patchType).Patch();
+                patchedTypeCount++;
+            }
+            catch (Exception ex)
+            {
+                failedTypeCount++;
+                Log?.LogError(
+                    "[DataExporter] Harmony patch group failed: " +
+                    patchType.FullName + ": " + ex
+                );
+            }
+        }
+
+        if (failedTypeCount > 0)
+        {
+            Log?.LogError(
+                "[DataExporter] Loaded " + patchedTypeCount +
+                " Harmony patch groups, but " + failedTypeCount +
+                " failed. Features from the failed groups are disabled; " +
+                "remaining patch groups were still applied."
+            );
+        }
+        else
+        {
+            Log?.LogInfo(
+                "[DataExporter] Loaded all " + patchedTypeCount +
+                " Harmony patch groups."
+            );
+        }
+    }
+
+    static void DumpPatchState(Harmony h)
+    {
+        foreach (var m in h.GetPatchedMethods().ToList())
+        {
+            var info = Harmony.GetPatchInfo(m);
+            if (info == null || info.Owners == null) continue;
+            if (!info.Owners.Contains(PluginGuid)) continue;
+
+            var pre = info.Prefixes?.Count ?? 0;
+            var post = info.Postfixes?.Count ?? 0;
+            var tr = info.Transpilers?.Count ?? 0;
+            Log.LogInfo($"[Harmony] Patched: {m.DeclaringType?.FullName}.{m.Name}  (prefixes={pre}, postfixes={post}, transpilers={tr})");
+        }
+
+        if (!Harmony.HasAnyPatches(PluginGuid))
+            Log.LogError("[Harmony] No patches registered for our ID!");
     }
 
     //[HarmonyPatch(typeof(NewPlayer), nameod(NewPlayer.Start))]
