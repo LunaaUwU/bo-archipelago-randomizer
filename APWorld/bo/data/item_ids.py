@@ -1,10 +1,19 @@
-from enum import Enum
+from enum import Enum, StrEnum
 
 from BaseClasses import ItemClassification
 
+class Skill(StrEnum):
+    LOTUS_DASH = "Skill - Lotus Dash"
+    BAMBOO_BAT = "Skill - Bamboo Bat"
+    GRAPPLING_GUN = "Skill - Grappling Gun"
+    KABUTO_WINGS = "Skill - Kabuto Wings"
+    TSUKI_DASH = "Skill - Tsuki Dash"
+    MOCHI_MALLET = "Skill - Mochi Mallet"
+    ICE_PICKS = "Skill - Ice Picks"
+
 # name, id, classification, count
 ITEMS: dict[str, tuple[int, ItemClassification, int]] = {
-    "Kodama": (1, ItemClassification.skip_balancing, 34),
+    "Kodama": (1, ItemClassification.progression, 34),
     "Fox Fire - 30": (2, ItemClassification.filler, 0),
     "Fox Fire - 75": (3, ItemClassification.filler, 0),
     "Fox Fire - 150": (4, ItemClassification.filler, 0),
@@ -49,24 +58,24 @@ ITEMS: dict[str, tuple[int, ItemClassification, int]] = {
     "Progressive Daruma - Mamori": (43, ItemClassification.filler, 2),
     "Progressive Daruma - Yuki": (44, ItemClassification.filler, 2),
     "Progressive Daruma - Kaboomaru": (45, ItemClassification.filler, 2),
-    "Awakening Ink - Chomper": (46, ItemClassification.filler, 1),
-    "Awakening Ink - Pyro-Kun": (47, ItemClassification.filler, 1),
-    "Awakening Ink - Ken": (48, ItemClassification.filler, 1),
-    "Awakening Ink - Jingu": (49, ItemClassification.filler, 1),
-    "Awakening Ink - Toge-Chan": (50, ItemClassification.filler, 1),
-    "Awakening Ink - Mamori": (51, ItemClassification.filler, 1),
-    "Awakening Ink - Yuki": (52, ItemClassification.filler, 1),
-    "Awakening Ink - Kaboomaru": (53, ItemClassification.filler, 1),
-    "Lotus Seed - Lotus Ramen": (54, ItemClassification.filler, 1),
-    "Lotus Seed - Teal Ramen": (55, ItemClassification.filler, 1),
-    "Lotus Seed - Crystal Ramen": (56, ItemClassification.filler, 1),
-    "Lotus Seed - Silky Smooth Ramen": (57, ItemClassification.filler, 1),
-    "Lotus Seed - Spicy Ramen": (58, ItemClassification.filler, 1),
-    "Skill - Lotus Dash": (59, ItemClassification.progression, 1),
-    "Skill - Bamboo Bat": (60, ItemClassification.progression, 1),
-    "Skill - Grappling Gun": (61, ItemClassification.progression, 1),
-    "Skill - Kabuto Wings": (62, ItemClassification.progression, 1),
-    "Skill - Tsuki Dash": (63, ItemClassification.progression, 1),
-    "Skill - Mochi Mallet": (64, ItemClassification.progression, 1),
-    "Skill - Ice Picks": (65, ItemClassification.progression, 1)
+    "Awakening Ink - Chomper": (46, ItemClassification.progression, 1),
+    "Awakening Ink - Pyro-Kun": (47, ItemClassification.progression, 1),
+    "Awakening Ink - Ken": (48, ItemClassification.progression, 1),
+    "Awakening Ink - Jingu": (49, ItemClassification.progression, 1),
+    "Awakening Ink - Toge-Chan": (50, ItemClassification.progression, 1),
+    "Awakening Ink - Mamori": (51, ItemClassification.progression, 1),
+    "Awakening Ink - Yuki": (52, ItemClassification.progression, 1),
+    "Awakening Ink - Kaboomaru": (53, ItemClassification.progression, 1),
+    "Lotus Seed - Lotus Ramen": (54, ItemClassification.progression, 1),
+    "Lotus Seed - Teal Ramen": (55, ItemClassification.progression, 1),
+    "Lotus Seed - Crystal Ramen": (56, ItemClassification.progression, 1),
+    "Lotus Seed - Silky Smooth Ramen": (57, ItemClassification.progression, 1),
+    "Lotus Seed - Spicy Ramen": (58, ItemClassification.progression, 1),
+    Skill.LOTUS_DASH: (59, ItemClassification.progression, 1),
+    Skill.BAMBOO_BAT: (60, ItemClassification.progression, 1),
+    Skill.GRAPPLING_GUN: (61, ItemClassification.progression, 1),
+    Skill.KABUTO_WINGS: (62, ItemClassification.progression, 1),
+    Skill.TSUKI_DASH: (63, ItemClassification.progression, 1),
+    Skill.MOCHI_MALLET: (64, ItemClassification.progression, 1),
+    Skill.ICE_PICKS: (65, ItemClassification.progression, 1)
 }
